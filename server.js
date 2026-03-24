@@ -49,16 +49,11 @@ app.get("/shoes", (req, res) => {
   const type = req.query.type;
 
   const filteredShoes = shoes.filter((shoe) => {
-    if (minPrice && shoe.price < Number(minPrice)) {
-      return false;
-    }
-    if (maxPrice && shoe.price > Number(maxPrice)) {
-      return false;
-    }
-    if (type && shoe.type.toLowerCase() !== type.toLowerCase()) {
-      return false;
-    }
-    return true;
+    const matchesMinPrice = !minPrice || shoe.price >= Number(minPrice);
+    const matchesMaxPrice = !maxPrice || shoe.price <= Number(maxPrice);
+    const matchesType = !type || shoe.type.toLowerCase() === type.toLowerCase();
+
+    return matchesMinPrice && matchesMaxPrice && matchesType;
   });
   res.send(filteredShoes);
 });
